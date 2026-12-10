@@ -34,8 +34,8 @@
         else if (mal) malos.push(campo.getAttribute('data-nombre'));
       });
       if (faltan.length || malos.length) {
-        error.textContent = (faltan.length ? 'Falta: ' + faltan.join(', ') + '. ' : '') +
-          (malos.length ? 'Revisa: ' + malos.join(', ') + ' (un teléfono de 9 cifras o un email válido).' : '');
+        error.textContent = (faltan.length ? 'Te falta rellenar: ' + faltan.join(', ') + '. ' : '') +
+          (malos.length ? 'Revisa: ' + malos.join(', ') + '. Escribe un teléfono de al menos 9 cifras, por ejemplo 614 239 410, o un email como nombre@gmail.com.' : '');
         error.classList.remove('hidden');
         var primero = form.querySelector('[aria-invalid="true"]');
         if (primero) primero.focus();
