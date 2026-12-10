@@ -1,7 +1,9 @@
-// Formularios de River's: GitHub Pages no puede enviar correos, así que el
+// Formularios de River's: la web es estática y no envía correos, así que el
 // mensaje se abre ya redactado en el correo o en WhatsApp de quien escribe.
 (function () {
   var EMAIL = 'reformasrivers@gmail.com';
+  var TEL = 'un teléfono de al menos 9 cifras, por ejemplo 614 239 410', MAIL = 'un email como nombre@gmail.com';
+  var PISTAS = { 'Teléfono': TEL, 'Email': MAIL, 'Teléfono o email': TEL + ', o ' + MAIL };
   var WHATSAPP = '34614239410';
 
   document.querySelectorAll('form[data-formulario]').forEach(function (form) {
@@ -26,8 +28,9 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var faltan = [], malos = [];
-      form.querySelectorAll('[required]').forEach(function (campo) {
+      form.querySelectorAll('[data-nombre]').forEach(function (campo) {
         var vacio = campo.type === 'checkbox' ? !campo.checked : !campo.value.trim();
+        if (vacio && !campo.required) { campo.setAttribute('aria-invalid', 'false'); return; }
         var mal = vacio || !campo.checkValidity() || !cifrasOk(campo);
         campo.setAttribute('aria-invalid', mal ? 'true' : 'false');
         if (vacio) faltan.push(campo.getAttribute('data-nombre'));
@@ -35,7 +38,7 @@
       });
       if (faltan.length || malos.length) {
         error.textContent = (faltan.length ? 'Te falta rellenar: ' + faltan.join(', ') + '. ' : '') +
-          (malos.length ? 'Revisa: ' + malos.join(', ') + '. Escribe un teléfono de al menos 9 cifras, por ejemplo 614 239 410, o un email como nombre@gmail.com.' : '');
+          (malos.length ? 'Revisa: ' + malos.join(', ') + '.' + malos.map(function (n) { return PISTAS[n] ? ' Escribe ' + PISTAS[n] + '.' : ''; }).join('') : '');
         error.classList.remove('hidden');
         var primero = form.querySelector('[aria-invalid="true"]');
         if (primero) primero.focus();
